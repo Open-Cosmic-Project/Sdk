@@ -9,6 +9,25 @@ use std::sync::Arc;
 
 pub use cosmic_core::manifest::{AppClass, AppManifest};
 
+pub mod core_api {
+    use super::*;
+    pub fn get_system_status() -> String {
+        "System Online".to_string()
+    }
+}
+
+pub mod bindings {
+    pub fn init_bindings() {
+        // Inicialización de señales y slots de Qt
+    }
+}
+
+pub mod ui_components {
+    pub fn get_default_theme() -> String {
+        "Cosmic-Dark".to_string()
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum ResourceCategory {
     Camera,
