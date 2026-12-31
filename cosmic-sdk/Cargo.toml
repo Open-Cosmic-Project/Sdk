@@ -8,6 +8,8 @@ repository.workspace = true
 
 [dependencies]
 cosmic-core = { workspace = true }
+cosmic-ui-abi = { workspace = true }
+cosmic-ui-loader = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "cosmic_ui",
+  "abi_version": "0.1.0",
+  "compatible_since": "0.1.0",
+  "license": "LGPL-2.1-or-later",
+  "exports": [
+    { "name": "cosmic_ui_query_interface", "since": "0.1.0" },
+    { "name": "cosmic_ui_get_abi_version", "since": "0.1.0" },
+    { "name": "cosmic_ui_is_abi_compatible", "since": "0.1.0" },
+    { "name": "cosmic_ui_last_error_message", "since": "0.1.0" },
+    { "name": "cosmic_ui_set_check_mode", "since": "0.1.0" },
+    { "name": "cosmic_ui_context_create", "since": "0.1.0" },
+    { "name": "cosmic_ui_context_destroy", "since": "0.1.0" }
+  ],
+  "interfaces": [
+    { "kind": "COSMIC_UI_IFACE_NODE", "struct": "CosmicUI_NodeAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_INPUT", "struct": "CosmicUI_InputAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_IME", "struct": "CosmicUI_ImeAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_GESTURE", "struct": "CosmicUI_GestureAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_FOCUS", "struct": "CosmicUI_FocusAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_ACCESSIBILITY", "struct": "CosmicUI_A11yAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_MATERIAL", "struct": "CosmicUI_MaterialAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_SURFACE", "struct": "CosmicUI_SurfaceAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_THEME", "struct": "CosmicUI_ThemeAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_ANIMATE", "struct": "CosmicUI_AnimateAPI_v1", "version": 1 },
+    { "kind": "COSMIC_UI_IFACE_DIALOG", "struct": "CosmicUI_DialogAPI_v1", "version": 1 }
+  ]
+}

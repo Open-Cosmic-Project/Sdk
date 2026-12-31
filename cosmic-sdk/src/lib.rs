@@ -8,6 +8,8 @@
 use std::sync::Arc;
 
 pub use cosmic_core::manifest::{AppClass, AppManifest};
+pub use cosmic_ui_abi as ui_abi;
+pub use cosmic_ui_loader as ui_loader;
 
 pub mod core_api {
     use super::*;
