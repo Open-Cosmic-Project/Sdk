@@ -6,7 +6,7 @@ SDK oficial de CosmicOS: el kit para desarrollar apps `.sps`.
 |---|---|
 | `cosmic-sdk` | Biblioteca para apps de terceros |
 
-La interfaz recomendada es Qt6; GTK4 solo para apps básicas.
+La interfaz recomendada es CosmicUI; sin Qt6 ni GTK4.
 
 ## Licencia
 
