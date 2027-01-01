@@ -3,7 +3,8 @@
  * Copyright (C) 2026 OpenCosmicProject Contributors
  *
  * CosmicUI C ABI — Tipos fundamentales, handles opacos y códigos de error.
- * Diseñado desde cero (clean-room) para CosmicOS (spec secciones 7.1, 9, 11, 18).
+ * Diseño independiente para CosmicOS (spec secciones 7.1, 9, 11, 18), inspirado en la interfaz
+ * nativa de ArkUI de OpenHarmony; no se copió código ni cabeceras.
  */
 
 #ifndef COSMIC_UI_TYPES_H
@@ -18,11 +19,33 @@ extern "C" {
 #endif
 
 /* --------------------------------------------------------------------------
+ * Reglas de ABI (propuestas en la revisión del 31 de dic. de 2026; D-55)
+ *
+ *  1. Los `enum` que cruzan la ABI llevan un centinela `*_FORCE_32BIT` (0x7FFFFFFF):
+ *     así miden 4 bytes con cualquier compilador. Un valor desconocido recibido de
+ *     un runtime más nuevo debe tratarse como «no soportado», nunca como error fatal.
+ *  2. Los handles son enteros de 64 bits opacos (índice + generación), no punteros.
+ *     0 es siempre inválido. Un handle ya liberado devuelve COSMIC_UI_ERR_NODE_DISPOSED
+ *     (o el error del tipo correspondiente) en lugar de ser comportamiento indefinido.
+ *  3. Toda struct extensible empieza con `size_t struct_size`. Quien la rellena la
+ *     inicializa con sizeof (macro COSMIC_UI_INIT_STRUCT); quien la lee solo toca
+ *     campos que caben dentro de `struct_size`. Solo se añaden campos AL FINAL.
+ *  4. Hilos [propuesto]: toda la API se usa desde el hilo de UI del contexto y todos
+ *     los callbacks se invocan en ese mismo hilo.
+ *  5. Vida de los datos [propuesto]: los punteros recibidos en un callback (cadenas,
+ *     eventos, tokens) solo son válidos durante esa llamada. Desde un callback se
+ *     puede llamar a la API; liberar el nodo que recibe el evento se aplaza hasta
+ *     que el callback termine.
+ * -------------------------------------------------------------------------- */
+
+#define COSMIC_UI_INIT_STRUCT(var) ((var).struct_size = sizeof(var))
+
+/* --------------------------------------------------------------------------
  * Versionado de ABI (spec 7.1: X.Y.Z, independiente de la versión del OS)
  * -------------------------------------------------------------------------- */
 
 #define COSMIC_UI_ABI_MAJOR 0u
-#define COSMIC_UI_ABI_MINOR 1u
+#define COSMIC_UI_ABI_MINOR 2u
 #define COSMIC_UI_ABI_PATCH 0u
 
 #define COSMIC_UI_ABI_PACK(major, minor, patch) \
@@ -38,9 +61,7 @@ extern "C" {
 #define COSMIC_UI_ABI_PATCH_OF(v)  ((uint32_t)(v)        & 0xFFu)
 
 /* Visibilidad de símbolos exportados */
-#if defined(_WIN32) || defined(__CYGWIN__)
-#  define COSMIC_UI_API __declspec(dllexport)
-#elif defined(__GNUC__) || defined(__clang__)
+#if defined(__GNUC__) || defined(__clang__)
 #  define COSMIC_UI_API __attribute__((visibility("default")))
 #else
 #  define COSMIC_UI_API
@@ -68,36 +89,28 @@ typedef enum CosmicUI_Error {
     COSMIC_UI_ERR_SURFACE_LOST       = -14,
     COSMIC_UI_ERR_TYPE_MISMATCH      = -15,
     COSMIC_UI_ERR_NOT_FOCUSABLE      = -16,
-    COSMIC_UI_ERR_INTERNAL           = -100
+    COSMIC_UI_ERR_INTERNAL           = -100,
+    COSMIC_UI_ERROR_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_Error;
 
 /* --------------------------------------------------------------------------
- * Handles opacos — ningún layout interno se expone a las apps
+ * Handles opacos de 64 bits (índice + generación; ver regla 2). Ningún layout
+ * interno se expone a las apps y no se pueden fabricar a partir de un puntero.
  * -------------------------------------------------------------------------- */
 
-typedef struct CosmicUI_Context      CosmicUI_Context;
-typedef struct CosmicUI_Node         CosmicUI_Node;
-typedef struct CosmicUI_Material     CosmicUI_Material;
-typedef struct CosmicUI_LightEffect  CosmicUI_LightEffect;
-typedef struct CosmicUI_Surface      CosmicUI_Surface;
-typedef struct CosmicUI_Gesture      CosmicUI_Gesture;
-typedef struct CosmicUI_Animator     CosmicUI_Animator;
-typedef struct CosmicUI_Dialog       CosmicUI_Dialog;
-typedef struct CosmicUI_A11yProvider CosmicUI_A11yProvider;
-typedef struct CosmicUI_A11yElement  CosmicUI_A11yElement;
-typedef struct CosmicUI_A11yEvent    CosmicUI_A11yEvent;
+typedef uint64_t CosmicUI_ContextHandle;
+typedef uint64_t CosmicUI_NodeHandle;
+typedef uint64_t CosmicUI_MaterialHandle;
+typedef uint64_t CosmicUI_LightEffectHandle;
+typedef uint64_t CosmicUI_SurfaceHandle;
+typedef uint64_t CosmicUI_GestureHandle;
+typedef uint64_t CosmicUI_AnimatorHandle;
+typedef uint64_t CosmicUI_DialogHandle;
+typedef uint64_t CosmicUI_A11yProviderHandle;
+typedef uint64_t CosmicUI_A11yElementHandle;
+typedef uint64_t CosmicUI_A11yEventHandle;
 
-typedef CosmicUI_Context*      CosmicUI_ContextHandle;
-typedef CosmicUI_Node*         CosmicUI_NodeHandle;
-typedef CosmicUI_Material*     CosmicUI_MaterialHandle;
-typedef CosmicUI_LightEffect*  CosmicUI_LightEffectHandle;
-typedef CosmicUI_Surface*      CosmicUI_SurfaceHandle;
-typedef CosmicUI_Gesture*      CosmicUI_GestureHandle;
-typedef CosmicUI_Animator*     CosmicUI_AnimatorHandle;
-typedef CosmicUI_Dialog*       CosmicUI_DialogHandle;
-typedef CosmicUI_A11yProvider* CosmicUI_A11yProviderHandle;
-typedef CosmicUI_A11yElement*  CosmicUI_A11yElementHandle;
-typedef CosmicUI_A11yEvent*    CosmicUI_A11yEventHandle;
+#define COSMIC_UI_HANDLE_INVALID ((uint64_t)0u)
 
 typedef uint64_t CosmicUI_NodeId;
 #define COSMIC_UI_NODE_ID_INVALID ((CosmicUI_NodeId)0u)
@@ -157,7 +170,8 @@ typedef enum CosmicUI_LengthUnit {
     COSMIC_UI_UNIT_VP      = 0, /* Píxeles virtuales (independientes de densidad) */
     COSMIC_UI_UNIT_PX      = 1, /* Píxeles físicos */
     COSMIC_UI_UNIT_PERCENT = 2, /* Porcentaje [0..100] */
-    COSMIC_UI_UNIT_AUTO    = 3  /* Calculado por el motor de layout */
+    COSMIC_UI_UNIT_AUTO    = 3, /* Calculado por el motor de layout */
+    COSMIC_UI_LENGTH_UNIT_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_LengthUnit;
 
 typedef struct CosmicUI_Length {
@@ -168,7 +182,8 @@ typedef struct CosmicUI_Length {
 typedef enum CosmicUI_Direction {
     COSMIC_UI_DIR_AUTO = 0,
     COSMIC_UI_DIR_LTR  = 1,
-    COSMIC_UI_DIR_RTL  = 2
+    COSMIC_UI_DIR_RTL  = 2,
+    COSMIC_UI_DIRECTION_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_Direction;
 
 typedef struct CosmicUI_Locale {

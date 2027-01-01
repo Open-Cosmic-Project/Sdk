@@ -43,7 +43,8 @@ typedef enum CosmicUI_A11yRole {
     COSMIC_UI_A11Y_ROLE_TAB            = 19,
     COSMIC_UI_A11Y_ROLE_TOOLBAR        = 20,
     COSMIC_UI_A11Y_ROLE_STATUS_BAR     = 21,
-    COSMIC_UI_A11Y_ROLE_CUSTOM         = 100
+    COSMIC_UI_A11Y_ROLE_CUSTOM         = 100,
+    COSMIC_UI_A11Y_ROLE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_A11yRole;
 
 /* Estados de un elemento accesible (bitmask) */
@@ -67,7 +68,8 @@ enum {
 };
 
 /* Acciones invocables por lectores de pantalla o control por interruptores */
-typedef enum CosmicUI_A11yActionKind {
+typedef uint32_t CosmicUI_A11yActionKind; /* máscara o código de 32 bits sin signo (tamaño fijo) */
+enum {
     COSMIC_UI_A11Y_ACTION_INVALID         = 0,
     COSMIC_UI_A11Y_ACTION_CLICK           = 1u << 0,
     COSMIC_UI_A11Y_ACTION_LONG_CLICK      = 1u << 1,
@@ -84,7 +86,7 @@ typedef enum CosmicUI_A11yActionKind {
     COSMIC_UI_A11Y_ACTION_COLLAPSE        = 1u << 12,
     COSMIC_UI_A11Y_ACTION_INCREMENT       = 1u << 13,
     COSMIC_UI_A11Y_ACTION_DECREMENT       = 1u << 14
-} CosmicUI_A11yActionKind;
+};
 
 typedef enum CosmicUI_A11yEventKind {
     COSMIC_UI_A11Y_EVT_TREE_UPDATED  = 1,
@@ -95,10 +97,12 @@ typedef enum CosmicUI_A11yEventKind {
     COSMIC_UI_A11Y_EVT_SCROLLED      = 6,
     COSMIC_UI_A11Y_EVT_WINDOW_OPENED = 7,
     COSMIC_UI_A11Y_EVT_WINDOW_CLOSED = 8,
-    COSMIC_UI_A11Y_EVT_ANNOUNCE      = 9
+    COSMIC_UI_A11Y_EVT_ANNOUNCE      = 9,
+    COSMIC_UI_A11Y_EVENT_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_A11yEventKind;
 
 typedef struct CosmicUI_A11yRange {
+    size_t struct_size; /* regla 3 */
     double min_val;
     double max_val;
     double current;
@@ -106,6 +110,7 @@ typedef struct CosmicUI_A11yRange {
 } CosmicUI_A11yRange;
 
 typedef struct CosmicUI_A11yActionPayload {
+    size_t struct_size; /* regla 3 */
     CosmicUI_A11yActionKind action;
     CosmicUI_StringView     text;
     int32_t                 sel_start_bytes;
@@ -113,6 +118,7 @@ typedef struct CosmicUI_A11yActionPayload {
 } CosmicUI_A11yActionPayload;
 
 typedef struct CosmicUI_A11yProviderCallbacks {
+    size_t struct_size; /* regla 3 */
     CosmicUI_Error (*find_element)(
         CosmicUI_NodeId          element_id,
         CosmicUI_A11yElementHandle out_elem,

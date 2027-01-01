@@ -44,7 +44,8 @@ typedef enum CosmicUI_NodeKind {
     /* Especiales */
     COSMIC_UI_NODE_SURFACE    = 300, /* Superficie externa dmabuf/Vulkan/WebView */
     COSMIC_UI_NODE_SPACER     = 301,
-    COSMIC_UI_NODE_CUSTOM     = 302
+    COSMIC_UI_NODE_CUSTOM     = 302, /* exige A11Y_ROLE y A11Y_LABEL antes de adjuntarse; si no, ERR_ACCESSIBILITY_DENY */
+    COSMIC_UI_NODE_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_NodeKind;
 
 typedef enum CosmicUI_AttrId {
@@ -110,7 +111,8 @@ typedef enum CosmicUI_AttrId {
     COSMIC_UI_ATTR_A11Y_ROLE      = 602, /* CosmicUI_A11yRole */
     COSMIC_UI_ATTR_A11Y_LIVE      = 603, /* bool */
     /* Superficie */
-    COSMIC_UI_ATTR_SURFACE        = 700  /* CosmicUI_SurfaceHandle */
+    COSMIC_UI_ATTR_SURFACE        = 700, /* CosmicUI_SurfaceHandle */
+    COSMIC_UI_ATTR_ID_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_AttrId;
 
 typedef enum CosmicUI_ValueKind {
@@ -127,7 +129,8 @@ typedef enum CosmicUI_ValueKind {
     COSMIC_UI_VAL_SIZE   = 10,
     COSMIC_UI_VAL_RECT   = 11,
     COSMIC_UI_VAL_STRING = 12,
-    COSMIC_UI_VAL_HANDLE = 13
+    COSMIC_UI_VAL_HANDLE = 13,
+    COSMIC_UI_VALUE_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_ValueKind;
 
 typedef struct CosmicUI_AttrValue {
@@ -145,7 +148,7 @@ typedef struct CosmicUI_AttrValue {
         CosmicUI_Size       size;
         CosmicUI_Rect       rect;
         CosmicUI_StringView str;
-        void*               handle;
+        uint64_t            handle; /* handle opaco de 64 bits */
     } data;
 } CosmicUI_AttrValue;
 
@@ -160,10 +163,12 @@ typedef enum CosmicUI_NodeEventKind {
     COSMIC_UI_EVT_SCROLL        = 8,
     COSMIC_UI_EVT_ATTACH        = 9,
     COSMIC_UI_EVT_DETACH        = 10,
-    COSMIC_UI_EVT_LAYOUT_DONE   = 11
+    COSMIC_UI_EVT_LAYOUT_DONE   = 11,
+    COSMIC_UI_NODE_EVENT_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_NodeEventKind;
 
 typedef struct CosmicUI_NodeEvent {
+    size_t struct_size; /* regla 3 */
     CosmicUI_NodeEventKind kind;
     CosmicUI_NodeHandle    target;
     uint64_t               timestamp_ns;

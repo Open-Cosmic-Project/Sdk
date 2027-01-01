@@ -23,23 +23,27 @@ typedef enum CosmicUI_GestureKind {
     COSMIC_UI_GESTURE_SWIPE      = 4,
     COSMIC_UI_GESTURE_PINCH      = 5,
     COSMIC_UI_GESTURE_ROTATE     = 6,
-    COSMIC_UI_GESTURE_GROUP      = 100
+    COSMIC_UI_GESTURE_GROUP      = 100,
+    COSMIC_UI_GESTURE_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_GestureKind;
 
 typedef enum CosmicUI_GestureGroupMode {
     COSMIC_UI_GESTURE_MODE_SEQUENTIAL = 0,
     COSMIC_UI_GESTURE_MODE_PARALLEL   = 1,
-    COSMIC_UI_GESTURE_MODE_EXCLUSIVE  = 2
+    COSMIC_UI_GESTURE_MODE_EXCLUSIVE  = 2,
+    COSMIC_UI_GESTURE_GROUP_MODE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_GestureGroupMode;
 
 typedef enum CosmicUI_GesturePhase {
     COSMIC_UI_GESTURE_BEGIN  = 0,
     COSMIC_UI_GESTURE_UPDATE = 1,
     COSMIC_UI_GESTURE_END    = 2,
-    COSMIC_UI_GESTURE_CANCEL = 3
+    COSMIC_UI_GESTURE_CANCEL = 3,
+    COSMIC_UI_GESTURE_PHASE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_GesturePhase;
 
 typedef struct CosmicUI_GestureEvent {
+    size_t struct_size; /* regla 3 */
     CosmicUI_GestureKind  kind;
     CosmicUI_GesturePhase phase;
     CosmicUI_Point        offset;

@@ -24,7 +24,8 @@ typedef enum CosmicUI_InputSource {
     COSMIC_UI_SRC_MOUSE    = 1,
     COSMIC_UI_SRC_PEN      = 2,
     COSMIC_UI_SRC_KEYBOARD = 3,
-    COSMIC_UI_SRC_SWITCH   = 4 /* Acceso alternativo (spec 18.5) */
+    COSMIC_UI_SRC_SWITCH   = 4, /* Acceso alternativo (spec 18.5) */
+    COSMIC_UI_INPUT_SOURCE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_InputSource;
 
 typedef enum CosmicUI_PointerPhase {
@@ -35,13 +36,15 @@ typedef enum CosmicUI_PointerPhase {
     COSMIC_UI_PTR_HOVER_ENTER = 4,
     COSMIC_UI_PTR_HOVER_MOVE  = 5,
     COSMIC_UI_PTR_HOVER_EXIT  = 6,
-    COSMIC_UI_PTR_SCROLL      = 7
+    COSMIC_UI_PTR_SCROLL      = 7,
+    COSMIC_UI_POINTER_PHASE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_PointerPhase;
 
 typedef enum CosmicUI_KeyPhase {
     COSMIC_UI_KEY_DOWN   = 0,
     COSMIC_UI_KEY_UP     = 1,
-    COSMIC_UI_KEY_REPEAT = 2
+    COSMIC_UI_KEY_REPEAT = 2,
+    COSMIC_UI_KEY_PHASE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_KeyPhase;
 
 /* Máscara de modificadores */
@@ -55,6 +58,7 @@ enum {
 };
 
 typedef struct CosmicUI_PointerEvent {
+    size_t struct_size; /* regla 3 */
     CosmicUI_InputSource  source;
     CosmicUI_PointerPhase phase;
     uint32_t              pointer_id;
@@ -69,6 +73,7 @@ typedef struct CosmicUI_PointerEvent {
 } CosmicUI_PointerEvent;
 
 typedef struct CosmicUI_KeyEvent {
+    size_t struct_size; /* regla 3 */
     CosmicUI_KeyPhase   phase;
     uint32_t            keycode;    /* Scancode evdev/xkb */
     uint32_t            keysym;     /* Símbolo xkb */
@@ -95,12 +100,14 @@ typedef struct CosmicUI_InputAPI_v1 {
  * -------------------------------------------------------------------------- */
 
 typedef struct CosmicUI_ImePreedit {
+    size_t struct_size; /* regla 3 */
     CosmicUI_StringView text;
     int32_t             cursor_begin_bytes;
     int32_t             cursor_end_bytes;
 } CosmicUI_ImePreedit;
 
 typedef struct CosmicUI_ImeCallbacks {
+    size_t struct_size; /* regla 3 */
     void (*on_preedit)(CosmicUI_NodeHandle node, const CosmicUI_ImePreedit* preedit, void* user_data);
     void (*on_commit)(CosmicUI_NodeHandle node, CosmicUI_StringView utf8_text, void* user_data);
     void (*on_delete_surrounding)(CosmicUI_NodeHandle node, uint32_t before_bytes, uint32_t after_bytes, void* user_data);

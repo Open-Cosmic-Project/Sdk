@@ -20,10 +20,12 @@ typedef enum CosmicUI_DialogKind {
     COSMIC_UI_DIALOG_ALERT   = 0,
     COSMIC_UI_DIALOG_CONFIRM = 1,
     COSMIC_UI_DIALOG_SHEET   = 2,
-    COSMIC_UI_DIALOG_TOAST   = 3
+    COSMIC_UI_DIALOG_TOAST   = 3,
+    COSMIC_UI_DIALOG_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_DialogKind;
 
 typedef struct CosmicUI_DialogCallbacks {
+    size_t struct_size; /* regla 3 */
     void (*on_dismiss)(CosmicUI_DialogHandle dialog, bool by_user, void* user_data);
     void* user_data;
 } CosmicUI_DialogCallbacks;

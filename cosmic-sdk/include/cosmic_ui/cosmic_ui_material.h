@@ -20,7 +20,8 @@ extern "C" {
 typedef enum CosmicUI_MaterialLevel {
     COSMIC_UI_MAT_LEVEL_EXQUISITE = 0, /* Refracción física + blur Vulkan (gama alta) */
     COSMIC_UI_MAT_LEVEL_GENTLE    = 1, /* Blur simplificado + sombra (gama media) */
-    COSMIC_UI_MAT_LEVEL_SMOOTH    = 2  /* Fallback sólido: color + borde + sombra */
+    COSMIC_UI_MAT_LEVEL_SMOOTH    = 2, /* Fallback sólido: color + borde + sombra */
+    COSMIC_UI_MATERIAL_LEVEL_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_MaterialLevel;
 
 typedef enum CosmicUI_MaterialStyle {
@@ -29,7 +30,8 @@ typedef enum CosmicUI_MaterialStyle {
     COSMIC_UI_MAT_REGULAR     = 2,
     COSMIC_UI_MAT_THICK       = 3,
     COSMIC_UI_MAT_ULTRA_THICK = 4,
-    COSMIC_UI_MAT_SOLID       = 5
+    COSMIC_UI_MAT_SOLID       = 5,
+    COSMIC_UI_MATERIAL_STYLE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_MaterialStyle;
 
 typedef struct CosmicUI_MaterialAPI_v1 {

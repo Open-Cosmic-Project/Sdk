@@ -29,7 +29,8 @@ typedef enum CosmicUI_InterfaceKind {
     COSMIC_UI_IFACE_SURFACE       = 7, /* CosmicUI_SurfaceAPI_v1 */
     COSMIC_UI_IFACE_THEME         = 8, /* CosmicUI_ThemeAPI_v1 */
     COSMIC_UI_IFACE_ANIMATE       = 9, /* CosmicUI_AnimateAPI_v1 */
-    COSMIC_UI_IFACE_DIALOG        = 10 /* CosmicUI_DialogAPI_v1 */
+    COSMIC_UI_IFACE_DIALOG        = 10, /* CosmicUI_DialogAPI_v1 */
+    COSMIC_UI_INTERFACE_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_InterfaceKind;
 
 /* --------------------------------------------------------------------------
@@ -40,13 +41,15 @@ typedef enum CosmicUI_CheckKind {
     COSMIC_UI_CHECK_UI_THREAD     = 0, /* Llamadas UI fuera del hilo principal */
     COSMIC_UI_CHECK_NODE_DISPOSED = 1, /* Uso tras dispose_node */
     COSMIC_UI_CHECK_HANDLE_TYPE   = 2, /* Validación de etiqueta/generación de handle */
-    COSMIC_UI_CHECK_BOUNDS        = 3  /* Índices y rangos fuera de límite */
+    COSMIC_UI_CHECK_BOUNDS        = 3, /* Índices y rangos fuera de límite */
+    COSMIC_UI_CHECK_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_CheckKind;
 
 typedef enum CosmicUI_CheckMode {
     COSMIC_UI_CHECK_MODE_DISABLED = 0,
     COSMIC_UI_CHECK_MODE_LOG      = 1,
-    COSMIC_UI_CHECK_MODE_CRASH    = 2
+    COSMIC_UI_CHECK_MODE_CRASH    = 2,
+    COSMIC_UI_CHECK_MODE_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_CheckMode;
 
 /* --------------------------------------------------------------------------
@@ -59,6 +62,10 @@ typedef enum CosmicUI_CheckMode {
  * A diferencia de una búsqueda solo por nombre, verifica explícitamente:
  *  - la versión solicitada (abi_version), y
  *  - el tamaño de la struct conocida por el llamador (struct_size).
+ *
+ * La tabla devuelta lleva su propio `struct_size` (regla 3): si es menor que el del
+ * llamador, el runtime es más antiguo y el llamador NO debe usar los campos que
+ * queden fuera.
  *
  * @return Puntero constante a la tabla de funciones o NULL si es incompatible.
  */

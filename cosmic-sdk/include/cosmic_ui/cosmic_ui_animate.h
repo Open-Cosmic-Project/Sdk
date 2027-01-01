@@ -23,10 +23,12 @@ typedef enum CosmicUI_CurveKind {
     COSMIC_UI_CURVE_EASE_OUT     = 3,
     COSMIC_UI_CURVE_EASE_IN_OUT  = 4,
     COSMIC_UI_CURVE_CUBIC_BEZIER = 5,
-    COSMIC_UI_CURVE_SPRING       = 6
+    COSMIC_UI_CURVE_SPRING       = 6,
+    COSMIC_UI_CURVE_KIND_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_CurveKind;
 
 typedef struct CosmicUI_AnimOptions {
+    size_t struct_size; /* regla 3 */
     uint32_t                duration_ms;
     uint32_t                delay_ms;
     int32_t                 iterations; /* -1 = infinito */

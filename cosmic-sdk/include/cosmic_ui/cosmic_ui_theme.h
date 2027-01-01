@@ -21,10 +21,12 @@ typedef enum CosmicUI_ColorScheme {
     COSMIC_UI_SCHEME_LIGHT               = 0,
     COSMIC_UI_SCHEME_DARK                = 1,
     COSMIC_UI_SCHEME_HIGH_CONTRAST_LIGHT = 2,
-    COSMIC_UI_SCHEME_HIGH_CONTRAST_DARK  = 3
+    COSMIC_UI_SCHEME_HIGH_CONTRAST_DARK  = 3,
+    COSMIC_UI_COLOR_SCHEME_FORCE_32BIT = 0x7FFFFFFF /* fuerza tamaño de 4 bytes en cualquier compilador (-fshort-enums) */
 } CosmicUI_ColorScheme;
 
 typedef struct CosmicUI_ThemeTokens {
+    size_t struct_size; /* regla 3 */
     CosmicUI_ColorScheme scheme;
     CosmicUI_Color       bg_primary;
     CosmicUI_Color       bg_surface;

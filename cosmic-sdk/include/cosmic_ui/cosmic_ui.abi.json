@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "name": "cosmic_ui",
-  "abi_version": "0.1.0",
-  "compatible_since": "0.1.0",
+  "abi_version": "0.2.0",
+  "compatible_since": "0.2.0",
   "license": "LGPL-2.1-or-later",
   "exports": [
     { "name": "cosmic_ui_query_interface", "since": "0.1.0" },
