@@ -3,7 +3,7 @@
   "name": "cosmic_ui",
   "abi_version": "0.2.0",
   "compatible_since": "0.2.0",
-  "license": "LGPL-2.1-or-later",
+  "license": "LGPL-3.0-or-later",
   "exports": [
     { "name": "cosmic_ui_query_interface", "since": "0.1.0" },
     { "name": "cosmic_ui_get_abi_version", "since": "0.1.0" },

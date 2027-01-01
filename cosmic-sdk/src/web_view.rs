@@ -28,12 +28,15 @@ pub mod navigation_graph {
         }
 
         pub fn add_view(&mut self, id: &str, url: &str, title: &str) {
-            self.nodes.insert(id.to_string(), ViewNode {
-                id: id.to_string(),
-                url: url.to_string(),
-                title: title.to_string(),
-                can_go_back: true,
-            });
+            self.nodes.insert(
+                id.to_string(),
+                ViewNode {
+                    id: id.to_string(),
+                    url: url.to_string(),
+                    title: title.to_string(),
+                    can_go_back: true,
+                },
+            );
         }
 
         pub fn get_view(&self, id: &str) -> Option<ViewNode> {
@@ -46,7 +49,7 @@ pub mod web_engine_bridge {
     //! Esta sección gestiona la comunicación con el motor de renderizado.
     //! Al no usar QtWebEngine, aquí se definen los métodos para inyectar
     //! JS y recibir eventos del motor externo.
-    
+
     pub fn init_engine_bridge() {
         println!("[cosmic-sdk] Inicializando puente de WebView (No-WebEngine mode)");
     }

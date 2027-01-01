@@ -1,4 +1,7 @@
 /**
+ * SPDX-Licence-Identifier: LGPL-3.0-or-later
+ * Copyright (C) 2026 OpenCosmicProject Contributors
+ *
  * @file cosmic.h
  * @brief Cabecera C oficial del SDK de CosmicOS (ABI versionada)
  */
@@ -17,12 +20,12 @@ extern "C" {
  * @param app_id Identificador único de la app (ej. "org.cosmic.camera")
  * @return 0 en caso de éxito, código de error negativo en caso de fallo.
  */
-int cosmic_init(const char* app_id);
+int cosmic_init(const char *app_id);
 
 /**
  * @brief Envía un mensaje de log redactable a clogd vía socket seguro Unix.
  */
-int cosmic_log(int severity, const char* component, const char* message);
+int cosmic_log(int severity, const char *component, const char *message);
 
 #ifdef __cplusplus
 }
