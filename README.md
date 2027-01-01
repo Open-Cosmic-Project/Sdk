@@ -4,7 +4,7 @@ SDK oficial de CosmicOS: el kit para desarrollar apps `.sps`.
 
 | Crate | Qué es |
 |---|---|
-| `cosmic-sdk` | Biblioteca para apps de terceros |
+| `cosmic-sdk` | Biblioteca general (SDK) para desarrollar apps en CosmicOS y derivados |
 
 La interfaz recomendada es CosmicUI; sin Qt6 ni GTK4.
 
