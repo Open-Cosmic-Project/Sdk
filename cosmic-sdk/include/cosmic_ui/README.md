@@ -1,6 +1,6 @@
 # CosmicUI C ABI (`cosmic_ui`)
 
-Interfaz binaria en C (clean-room, `LGPL-2.1-or-later`) diseñada para el SDK oficial de CosmicOS (D-55 / D-49).
+Interfaz binaria en C (clean-room, `LGPL-3.0-or-later`) diseñada para el SDK oficial de CosmicOS (D-55 / D-49).
 
 - **Cero symlinks**, cero rutas absolutas, cero dependencias de VMs (`napi`, JS, ArkTS, JVM).
 - **Handles opacos** y **tablas de funciones versionadas** con comprobación de `sizeof` y `api_version`.
