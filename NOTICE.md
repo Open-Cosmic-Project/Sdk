@@ -1,4 +1,4 @@
-Este SDK (CosmicUI/CosmicSDK v0.0.1-or-later) está basado en el trabajo del OpenHarmony™; especificamente en su trabajo con ArkUI y su ABI en C versionada, además de la estructura de sus headers.
+Este SDK (CosmicUI/CosmicSDK v0.1.0-or-later) está basado en el trabajo del OpenHarmony™; especificamente en su trabajo con ArkUI y su ABI en C versionada, además de la estructura de sus headers.
 
 <h1 align="center">DISCLAIMER</h1>
 
