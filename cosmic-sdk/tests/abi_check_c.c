@@ -30,6 +30,7 @@ int cosmic_ui_abi_check_c(void) {
   CosmicUI_StringView label = {"CosmicOS", 8u};
   CosmicUI_Locale locale = {label, COSMIC_UI_DIR_LTR};
   CosmicUI_ThemeTokens tokens = {0};
+  COSMIC_UI_INIT_STRUCT(tokens);
   tokens.scheme = COSMIC_UI_SCHEME_DARK;
   tokens.reduced_motion = false;
 

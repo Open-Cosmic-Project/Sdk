@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
   ASSERT_TRUE(abi_ver() == COSMIC_UI_ABI_VERSION);
   ASSERT_TRUE(abi_compat(COSMIC_UI_ABI_VERSION));
 
-  CosmicUI_ContextHandle ctx = NULL;
+  CosmicUI_ContextHandle ctx = COSMIC_UI_HANDLE_INVALID;
   CosmicUI_StringView app_id = {"org.cosmic.smoke", 16u};
   ASSERT_TRUE(ctx_create(app_id, &ctx) == COSMIC_UI_OK);
 
@@ -86,8 +86,8 @@ int main(int argc, char **argv) {
   ASSERT_TRUE(query(COSMIC_UI_IFACE_NODE, COSMIC_UI_NODE_API_VERSION, 1u) ==
               NULL);
 
-  CosmicUI_NodeHandle root = NULL;
-  CosmicUI_NodeHandle btn = NULL;
+  CosmicUI_NodeHandle root = COSMIC_UI_HANDLE_INVALID;
+  CosmicUI_NodeHandle btn = COSMIC_UI_HANDLE_INVALID;
   ASSERT_TRUE(node_api->create_node(ctx, COSMIC_UI_NODE_COLUMN, &root) ==
               COSMIC_UI_OK);
   ASSERT_TRUE(node_api->create_node(ctx, COSMIC_UI_NODE_BUTTON, &btn) ==
@@ -120,16 +120,48 @@ int main(int argc, char **argv) {
   ASSERT_TRUE(focus_api->is_focused(btn));
 
   CosmicUI_ThemeTokens tokens;
+  memset(&tokens, 0, sizeof tokens);
+  /* Sin struct_size el runtime debe rechazar la escritura a ciegas */
+  ASSERT_TRUE(theme_api->get_tokens(ctx, &tokens) == COSMIC_UI_ERR_INVALID_ARG);
+  COSMIC_UI_INIT_STRUCT(tokens);
   ASSERT_TRUE(theme_api->get_tokens(ctx, &tokens) == COSMIC_UI_OK);
   ASSERT_TRUE(tokens.scheme == COSMIC_UI_SCHEME_DARK);
 
-  CosmicUI_MaterialHandle mat = NULL;
+  CosmicUI_MaterialHandle mat = COSMIC_UI_HANDLE_INVALID;
   ASSERT_TRUE(mat_api->create(ctx, COSMIC_UI_MAT_REGULAR, &mat) ==
               COSMIC_UI_OK);
   ASSERT_TRUE(mat_api->get_device_level(ctx) == COSMIC_UI_MAT_LEVEL_GENTLE);
   mat_api->destroy(mat);
 
+  /* Handles obsoletos: error limpio, nunca use-after-free.
+   * En debug el runtime aborta por defecto ante NODE_DISPOSED; aquí lo
+   * desactivamos porque provocamos el error a propósito. */
+  typedef CosmicUI_Error (*fn_set_check_t)(CosmicUI_CheckKind,
+                                           CosmicUI_CheckMode);
+  fn_set_check_t set_check = NULL;
+  {
+    void *p_check = dlsym(lib, "cosmic_ui_set_check_mode");
+    memcpy(&set_check, &p_check, sizeof(set_check));
+  }
+  ASSERT_TRUE(set_check != NULL);
+  ASSERT_TRUE(set_check(COSMIC_UI_CHECK_NODE_DISPOSED,
+                        COSMIC_UI_CHECK_MODE_DISABLED) == COSMIC_UI_OK);
+  ASSERT_TRUE(set_check(COSMIC_UI_CHECK_HANDLE_TYPE,
+                        COSMIC_UI_CHECK_MODE_DISABLED) == COSMIC_UI_OK);
+
+  node_api->dispose_node(btn);
+  ASSERT_TRUE(node_api->mark_dirty(btn) == COSMIC_UI_ERR_NODE_DISPOSED);
+  ASSERT_TRUE(node_api->child_count(btn) == 0u);
+  ASSERT_TRUE(node_api->mark_dirty(COSMIC_UI_HANDLE_INVALID) ==
+              COSMIC_UI_ERR_NULL_HANDLE);
+  ASSERT_TRUE(node_api->mark_dirty((CosmicUI_NodeHandle)0xDEADBEEFDEADBEEFull) ==
+              COSMIC_UI_ERR_INVALID_ARG);
+  /* Un handle de contexto no es un handle de nodo */
+  ASSERT_TRUE(node_api->mark_dirty((CosmicUI_NodeHandle)ctx) ==
+              COSMIC_UI_ERR_TYPE_MISMATCH);
+
   ctx_destroy(ctx);
+  ASSERT_TRUE(node_api->mark_dirty(root) == COSMIC_UI_ERR_NODE_DISPOSED);
   dlclose(lib);
   puts("OK smoke test C11 -> dlopen(libcosmic_ui_core.so) superado!");
   return 0;

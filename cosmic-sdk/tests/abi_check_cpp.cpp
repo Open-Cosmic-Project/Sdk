@@ -10,7 +10,7 @@
 
 #include <cstddef>
 
-static_assert(COSMIC_UI_ABI_VERSION == COSMIC_UI_ABI_PACK(0, 1, 0),
+static_assert(COSMIC_UI_ABI_VERSION == COSMIC_UI_ABI_PACK(0, 2, 0),
               "ABI version mismatch");
 static_assert(offsetof(CosmicUI_NodeAPI_v1, struct_size) == 0,
               "struct_size must be first");
@@ -46,7 +46,7 @@ int cosmic_ui_abi_check_cpp() {
   anim.spring_damping = 24.0f;
   anim.spring_mass = 1.0f;
 
-  CosmicUI_A11yRange range{0.0, 100.0, 50.0, 1.0};
+  CosmicUI_A11yRange range{sizeof(CosmicUI_A11yRange), 0.0, 100.0, 50.0, 1.0};
 
   (void)frame;
   (void)anim;
