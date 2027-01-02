@@ -51,4 +51,4 @@ Ver **[NOTICE](https://github.com/Open-Cosmic-Project/Sdk/blob/eventhorizon/NOTI
 
 ## Licencia
 
-**LGPL-3.0-or-later**, para que las apps de terceros puedan usarlo sin ceder su propio código pero manteniendo el copyleft sobre la cualquier modificación en el código del SDK.
+**LGPL-3.0-or-later**, para que las apps de terceros puedan usarlo sin ceder su propio código pero manteniendo el copyleft sobre cualquier modificación en el código del SDK.
