@@ -7,3 +7,6 @@
 
 # Rust
 target/
+
+# Ediciones de markdownlint :3
+.markdownlint.json
